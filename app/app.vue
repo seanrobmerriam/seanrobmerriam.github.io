@@ -10,7 +10,7 @@ useHead({
     { key: 'theme-color', name: 'theme-color', content: color }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', href: '/favicon.svg' }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -18,7 +18,8 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate: '%s - Nuxt Portfolio Template',
+  titleTemplate: title => title?.includes('Sean Merriam') ? title : `${title || 'Portfolio'} | Sean Merriam`,
+  ogSiteName: 'Sean Merriam',
   twitterCard: 'summary_large_image'
 })
 
