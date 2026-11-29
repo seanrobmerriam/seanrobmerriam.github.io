@@ -14,7 +14,7 @@ const { data: projects } = await useAsyncData('projects', () => {
     :title="title"
     :ui="{
       container: title ? 'pt-0! sm:gap-6 lg:gap-8' : 'pt-0!',
-      title: 'text-xl sm:text-xl lg:text-2xl font-medium'
+      title: 'text-[2.5rem]/tight lg:text-5xl font-medium'
     }"
   >
     <Motion

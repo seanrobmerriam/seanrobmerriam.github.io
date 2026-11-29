@@ -12,7 +12,7 @@ defineProps<{
   <UPageHero
     :ui="{
       headline: 'flex items-center justify-center',
-      title: 'text-shadow-md max-w-lg mx-auto',
+      title: 'text-shadow-md',
       links: 'mt-4 flex-col justify-center items-center'
     }"
   >
@@ -160,8 +160,8 @@ defineProps<{
         }"
       >
         <NuxtImg
-          width="192"
-          height="192"
+          width="160"
+          height="160"
           class="rounded-lg aspect-square object-cover"
           :class="index % 2 === 0 ? '-rotate-2' : 'rotate-2'"
           v-bind="img"
