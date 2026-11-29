@@ -13,11 +13,7 @@ export const navLinks: NavigationMenuItem[] = [{
   icon: 'i-lucide-briefcase',
   to: '/projects'
 }, {
-  label: 'Services',
-  icon: 'i-lucide-wrench',
-  to: '/services'
-}, {
   label: 'Writing',
   icon: 'i-lucide-file-text',
-  to: '/writing'
+  to: '/blog'
 }]
