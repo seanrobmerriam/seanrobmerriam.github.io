@@ -11,7 +11,7 @@ defineProps<{
 <template>
   <UPageHero
     :ui="{
-      headline: 'flex items-center justify-center',
+      headline: 'm-15 flex items-center justify-center',
       title: 'text-shadow-md',
       links: 'mt-4 flex-col justify-center items-center'
     }"
@@ -34,7 +34,7 @@ defineProps<{
         }"
       >
         <UColorModeAvatar
-          class="size-36 ring ring-default ring-offset-3 ring-offset-bg"
+          class="size-48 ring ring-default ring-offset-3 ring-offset-bg"
           :light="global.picture?.light!"
           :dark="global.picture?.dark!"
           :alt="global.picture?.alt!"
@@ -131,7 +131,7 @@ defineProps<{
           }"
         >
           <UButton
-            v-bind="{ size: 'lg', color: 'neutral', variant: 'ghost', ...link }"
+            v-bind="{ size: 'xl', color: 'neutral', variant: 'ghost', ...link }"
           />
         </Motion>
       </div>

@@ -12,8 +12,8 @@ defineProps<{
     :description="page.about.description"
     :ui="{
       container: 'p-0!',
-      title: 'text-center text-[2.5rem]/tight lg:text-5xl font-medium',
-      description: 'mx-auto mt-3 max-w-prose text-center text-sm sm:text-base lg:text-sm text-muted'
+      title: 'text-left text-[2.5rem]/tight lg:text-6xl font-bold',
+      description: 'mt-8 max-w-prose text-left text-sm sm:text-base lg:text-md text-muted'
     }"
   />
 </template>

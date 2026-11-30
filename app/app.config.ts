@@ -48,6 +48,11 @@ export default defineAppConfig({
       'to': 'https://x.com/seanrobmerriam',
       'target': '_blank',
       'aria-label': 'Sean Merriam on X'
+    }, {
+      'icon': 'i-simple-icons-linkedin',
+      'to': 'https://linkedin.com/in/seanrobmerriam',
+      'target': '_blank',
+      'aria-label': 'Sean Merriam on LinkedIn'
     }]
   }
 })

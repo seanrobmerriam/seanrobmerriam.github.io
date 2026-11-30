@@ -1,8 +1,8 @@
-title: Hi, I’m Sean Merriam
-description: I design and build software systems in Santa Cruz, California, with a focus on LLM integration and developer productivity.
+title: Hi, I’m Sean.
+description: I design and build software systems in Santa Cruz, California, with a focus on content management, LLM integrations and developer productivity.
 seo:
   title: Sean Merriam | Design Engineer
-  description: Portfolio and engineering writing by Sean Merriam, covering LLM integration, developer tools, and software systems.
+  description: Portfolio and engineering writing by Sean Merriam, covering modern typescript web development, systems development in rust, and distributed application development in erlang and elixir. developer tools, and software systems.
 hero:
   links:
     - label: Explore my projects
@@ -21,12 +21,10 @@ hero:
       alt: Vite
     - src: /work/claude.svg
       alt: Claude
-    - src: /work/openai-light.svg
-      alt: OpenAI
     - src: /work/vue.svg
       alt: Vue
     - src: /work/solid.svg
       alt: Solid
 about:
-  title: About me
-  description: I’m a design engineer working across developer interfaces and the systems behind them. My projects include an agent-driven development environment and a dashboard for self-hosted services.
+  title: About
+  description: I'm currently working as a freelance design engineer, <br> primarily building custom content management platforms and performing migrations from legacy platforms like wordpress to more modern web platforms like Astro, Nuxt, Tanstack Start, and Solid Start. I also am heavily focused on developer tooling and agent driven development workflows. My projects range from modern react web applications & custom content management systems, to fault-tolerant distributed systems written in erlang and elixir.
