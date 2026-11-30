@@ -12,7 +12,7 @@ defineProps<{
     :description="page.about.description"
     :ui="{
       container: 'p-0!',
-      title: 'text-left text-[2.5rem]/tight lg:text-6xl font-bold',
+      title: 'text-left text-[2.5rem]/tight lg:text-4xl font-bold',
       description: 'mt-8 max-w-prose text-left text-sm sm:text-base lg:text-md text-muted'
     }"
   />

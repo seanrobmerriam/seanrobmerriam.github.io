@@ -1,8 +1,8 @@
-title: Hi, I’m Sean.
-description: I design and build software systems in Santa Cruz, California, with a focus on content management, LLM integrations and developer productivity.
+title: Hi, I'm Sean.
+description: I am a design engineer based out of Santa Cruz, CA. I design and build reliable, maintainable, and scalable software. I also write about software development and engineering topics.
 seo:
   title: Sean Merriam | Design Engineer
-  description: Portfolio and engineering writing by Sean Merriam, covering modern typescript web development, systems development in rust, and distributed application development in erlang and elixir. developer tools, and software systems.
+  description: Portfolio and engineering articles by Sean Merriam; covering modern web development, systems development, distributed applications, developer tools, and engineering topics.
 hero:
   links:
     - label: Explore my projects
@@ -27,4 +27,4 @@ hero:
       alt: Solid
 about:
   title: About
-  description: I'm currently working as a freelance design engineer, <br> primarily building custom content management platforms and performing migrations from legacy platforms like wordpress to more modern web platforms like Astro, Nuxt, Tanstack Start, and Solid Start. I also am heavily focused on developer tooling and agent driven development workflows. My projects range from modern react web applications & custom content management systems, to fault-tolerant distributed systems written in erlang and elixir.
+  description: I'm Sean, a freelance design engineer based in Santa Cruz, CA. I specialize in custom content management platforms and enterprise migrations from legacy platforms like wordpress to more modern web platforms like Astro, Nuxt, Tanstack Start, and Solid Start. I am also heavily focused on creating ergonomic developer tooling and developer-first, agent driven engineering workflows. My projects range from simple static websites to complex react/preact web applications utilizing progressive enhancement and incremental static regeneration. I also build fault-tolerant distributed systems and native enterprise software in rust and erlang/elixir.
