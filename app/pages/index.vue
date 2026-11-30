@@ -10,6 +10,10 @@ if (!page.value) {
   })
 }
 
+const { data: recentPosts } = await useAsyncData('recent-posts', () =>
+  queryCollection('blog').order('date', 'DESC').limit(2).all()
+)
+
 useSeoMeta({
   title: page.value?.seo.title || page.value?.title,
   ogTitle: page.value?.seo.title || page.value?.title,
@@ -32,6 +36,23 @@ defineOgImage('Portfolio', {
     >
       <LandingAbout :page />
     </UPageSection>
-    <ProjectList title="Selected projects" />
+    <UPageSection
+      v-if="recentPosts?.length"
+      title="Recent Posts"
+      :ui="{
+        container: 'pt-0! sm:gap-6 lg:gap-8',
+        title: 'text-left text-[2.5rem]/tight lg:text-4xl font-bold'
+      }"
+    >
+      <UBlogPosts class="sm:grid-cols-2 lg:grid-cols-2">
+        <UBlogPost
+          v-for="post in recentPosts"
+          :key="post.path"
+          :to="post.path"
+          v-bind="post"
+        />
+      </UBlogPosts>
+    </UPageSection>
+    <ProjectList title="Recent Projects" />
   </UPage>
 </template>

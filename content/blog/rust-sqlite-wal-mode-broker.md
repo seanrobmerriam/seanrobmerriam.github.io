@@ -1,6 +1,6 @@
 ---
 title: "SQLite in WAL Mode as a Message Broker's Storage Engine"
-description: "SQLite sounds like an odd choice for a message broker, but WAL mode makes it a legitimate one. Here's what actually broke and what didn't while building a Rust broker on it."
+description: "How SQLite’s write-ahead log fits Postbox’s workload, and what the broker gives up with synchronous=NORMAL."
 date: 2025-07-30
 minRead: 3
 author:
@@ -11,42 +11,41 @@ author:
     alt: Sean Merriam on GitHub
 ---
 
-## Introduction
+Postbox mostly does three things with its database. It puts a message in a mailbox, claims one, and eventually marks it complete or puts it back. Those writes are short. The question was whether they would get in the way of someone inspecting mailbox depth or opening the dead-letter queue.
 
-Telling another engineer you built a message broker on SQLite tends to produce the same reaction: a pause, then "why not Postgres, or an actual queue product." It's a fair question. SQLite's reputation is "fine for a mobile app, not a real server workload," and that reputation is mostly earned by its default rollback-journal mode, which serializes all writers behind a single lock. WAL mode changes that story enough to make it a legitimate choice for Postbox, with specific trade-offs worth knowing before you make the same call.
+## What WAL changes
 
-## What WAL mode actually changes
+In rollback-journal mode, SQLite can prepare a write while readers hold shared locks, but it needs an exclusive lock before writing changes back to the database file. In write-ahead logging (WAL) mode, the writer appends changes to a separate log. Each reader sees a snapshot built from the database and the committed WAL records visible when its read began. SQLite still allows one writer at a time. [SQLite WAL documentation](https://sqlite.org/wal.html)
 
-SQLite's default journaling mode locks the entire database file for the duration of a write transaction, blocking all readers until it commits. That's the behavior most of SQLite's "don't use this for a server" reputation is based on, and it's a completely fair criticism of that mode specifically.
-
-Write-Ahead Logging mode changes the model: writes append to a separate WAL file instead of modifying the main database file in place, and readers can continue reading a consistent snapshot of the main database file while a write is in progress. The practical result is that readers no longer block on writers, though writers still serialize against each other — SQLite in WAL mode gives you one writer at a time with concurrent readers, not true multi-writer concurrency.
+Here’s the SQLx connection setup. This pool is intended for writes.
 
 ```rust
-pub fn open_wal_mode(path: &Path) -> Result<SqlitePool> {
-    let opts = SqliteConnectOptions::new()
+use std::{path::Path, time::Duration};
+
+use sqlx::{
+    sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePoolOptions, SqliteSynchronous},
+    SqlitePool,
+};
+
+pub async fn open_writer_pool(path: &Path) -> Result<SqlitePool, sqlx::Error> {
+    let options = SqliteConnectOptions::new()
         .filename(path)
+        .create_if_missing(true)
         .journal_mode(SqliteJournalMode::Wal)
         .synchronous(SqliteSynchronous::Normal)
         .busy_timeout(Duration::from_secs(5));
 
     SqlitePoolOptions::new()
-        .max_connections(1) // single-writer discipline, enforced at the pool level
-        .connect_with(opts)
+        .max_connections(1)
+        .connect_with(options)
+        .await
 }
 ```
 
-That `max_connections(1)` is deliberate, not an oversight. Since SQLite only allows one writer at a time regardless of how many connections you open, using `sqlx`'s pool to enforce that at the application level avoids a pile of `SQLITE_BUSY` retries under contention — better to queue at the pool than fight for the SQLite-level write lock repeatedly.
+The single connection queues callers at the pool. If admin queries use that same pool, they wait there too. To take advantage of WAL’s reader concurrency, give those queries a separate connection or pool to the same local database. Keep read transactions short, since a long-lived snapshot can delay checkpoint progress and let the WAL grow. [SQLite checkpointing and concurrency](https://sqlite.org/wal.html#concurrency)
 
-## Where this held up
+## What happens when the machine goes down
 
-For Postbox's actual write pattern — enqueue a message, claim a message, commit or requeue on a checkpoint token — writes are small and short-lived. WAL mode's readers-never-block-on-writers property meant that admin-surface reads (listing mailbox depth, inspecting the dead-letter queue) never contended with the hot path of message claim/commit, which was the main practical concern going in.
+With WAL and `synchronous=NORMAL`, SQLite skips the WAL sync on most commits and syncs at checkpoint-related points. A process crash alone preserves committed transactions, but a power loss or operating-system crash can roll back recent commits. `FULL` adds a WAL sync after each commit. For a broker, that setting determines whether a message the publisher was told had been accepted might disappear after a machine failure. [SQLite synchronous settings](https://sqlite.org/pragma.html#pragma_synchronous)
 
-`synchronous(Normal)` instead of `Full` was the other consequential choice: `Full` forces an fsync on every WAL checkpoint for maximum durability against a power loss, at real latency cost; `Normal` still fsyncs the WAL file itself (so committed transactions survive an application crash) but relaxes the guarantee around OS-level power loss specifically. For a self-hosted broker where "the whole machine loses power mid-write" is a real but rare failure mode, and "the process crashes but the machine stays up" is the common one, `Normal` was the right point on that trade-off curve — full durability against every failure mode wasn't worth the latency it would have cost on every write.
-
-## Where it genuinely wouldn't have held up
-
-Single-writer serialization is the real ceiling. Postbox's write volume, measured under realistic agent-messaging load, stayed comfortably under the point where single-writer serialization became the bottleneck — but I want to be specific that this was measured, not assumed. If Postbox needed to scale write throughput past what one writer thread can serialize, WAL mode doesn't fix that; it's a concurrency model with one writer built into its design, not a limitation of my configuration. That's the point where the right answer becomes "migrate to Postgres," not "tune SQLite harder."
-
-## The actual decision rule
-
-WAL-mode SQLite is a legitimate storage engine for a service when your write pattern is small transactions, your read traffic benefits from not blocking on writers, and your write *volume* doesn't require concurrent writers to keep up. It's the wrong choice the moment any of those stop being true. The mistake isn't choosing SQLite — it's choosing it, or ruling it out, based on its reputation instead of on which of those three conditions actually describes your workload.
+Postbox’s write volume stayed within what a single writer could handle in my tests. I’d revisit the decision if writers spent most of their time waiting, or if the database needed to serve writers on multiple machines. That’s a different workload from the one I built Postbox for.

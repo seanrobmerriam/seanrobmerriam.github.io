@@ -1,8 +1,8 @@
 ---
 title: "Why gowasm Reimplements React-Style Reconciliation Instead of Diffing the DOM Directly"
-description: "Diffing the actual DOM sounds simpler than a virtual DOM, until you measure it. Here's why gowasm builds an in-memory tree instead, and what that cost in Go specifically."
+description: "What changed when gowasm moved DOM comparisons into Go and kept browser calls for updates."
 date: 2025-04-15
-minRead: 4
+minRead: 3
 author:
   name: Sean Merriam
   to: /about
@@ -11,62 +11,27 @@ author:
     alt: Sean Merriam on GitHub
 ---
 
-## Introduction
+My first gowasm prototype treated the browser DOM as the previous render. For each update, it walked the existing nodes, read their attributes and children, and compared them with what the Go component wanted to display. It was straightforward to write. It also meant that even an update that changed a single attribute could make dozens of browser calls before applying the change.
 
-The obvious way to update a UI when state changes is to just look at the DOM as it currently exists, compare it to what it should look like, and patch the difference. No virtual tree, no reconciliation algorithm, no extra memory for a shadow copy of something the browser already has a copy of. I built gowasm's first prototype exactly this way. It's also, it turns out, dramatically slower than the "wasteful-looking" virtual-DOM approach almost every serious frontend framework converges on, and the reason why is specific to how DOM access actually works from WebAssembly.
+## Reading the DOM from Go
 
-## Why "just diff the real DOM" is slower than it sounds
+A call such as `node.Get("textContent")` goes through Go’s `syscall/js` bridge to read a JavaScript property. Repeating that for attributes, children, and text creates work even when the values all match. The comparison is a good place to cut those calls because Go already knows what it rendered last time. [Go’s syscall/js package](https://pkg.go.dev/syscall/js)
 
-Every read from the DOM — checking a node's current attributes, its children, its text content — is a call across the WASM/JavaScript boundary. From native Go code, that boundary crossing is cheap. From compiled WASM calling into `js.Value` methods, it carries real, measurable marshaling overhead: values have to be converted between Go's representation and JavaScript's, and each call is a round-trip through the WASM host interface, not a plain function call.
-
-Diffing the *real* DOM directly means every single comparison — is this attribute the same, does this child still exist — is a DOM read, which is a boundary crossing. A component tree with even a few dozen elements turns a state update into dozens of boundary crossings just to figure out what changed, before a single actual patch has been applied.
-
-## What an in-memory virtual tree avoids
-
-Keeping a lightweight, pure-Go representation of the previous render tree means the diff itself — comparing old tree to new tree — happens entirely in native Go memory, with zero boundary crossings:
+The next version kept a Go tree with the previous tag names, attributes, children, and references to mounted DOM nodes. It compared the previous and next trees in Go, then applied the resulting patches through the bridge. For example, a tag change needs to replace the **mounted old node** with a newly rendered one.
 
 ```go
-type VNode struct {
-	Tag      string
-	Attrs    map[string]string
-	Children []*VNode
-	domRef   js.Value // only set once actually mounted
-}
-
-func diff(old, new *VNode) []Patch {
-	var patches []Patch
-	if old.Tag != new.Tag {
-		return []Patch{{Kind: Replace, Node: new}}
-	}
-	patches = append(patches, diffAttrs(old.Attrs, new.Attrs)...)
-	patches = append(patches, diffChildren(old.Children, new.Children)...)
-	return patches
+// This example covers replacing an already-mounted element.
+func replaceNode(oldNode, nextNode *VNode) {
+    replacement := render(nextNode)
+    oldNode.domRef.Call("replaceWith", replacement)
+    nextNode.domRef = replacement
 }
 ```
 
-Only once the full diff is computed, entirely in Go memory, does the code cross the WASM/JS boundary — and only for the patches that actually need to happen, not for every comparison along the way:
+A full reconciler also needs to preserve mounted references for reused nodes, handle text and attribute removal, and decide what happens when keyed children move. External code that edits the DOM under the renderer can also leave the Go tree out of sync.
 
-```go
-func applyPatches(patches []Patch) {
-	for _, p := range patches {
-		switch p.Kind {
-		case Replace:
-			p.Node.domRef.Call("replaceWith", render(p.Node))
-		case UpdateAttr:
-			p.Node.domRef.Call("setAttribute", p.Key, p.Value)
-		}
-	}
-}
-```
+## What I saw in the prototype
 
-## What this actually measured out to
+In my original comparison on a tree of roughly 200 nodes, a small local update went from about 40 ms in the direct-DOM prototype to under 3 ms in the version that compared Go trees. Both applied the same logical DOM changes. Those rough timings describe the whole update. They can’t tell you how much time each bridge call took.
 
-On a moderately complex component tree (around 200 nodes) with a small, localized state change, the direct-DOM-diff prototype took roughly 40ms per update, almost entirely boundary-crossing overhead from comparison reads. The virtual-tree version, doing the same logical diff entirely in Go memory before touching the DOM at all, took under 3ms — the actual DOM patches applied were identical in both versions; the cost was in how the *comparison* was done, not in the final mutations.
-
-## The trade-off this approach takes on
-
-Keeping an in-memory tree isn't free — it's a real memory cost proportional to component tree size, held for the lifetime of every mounted component, and it's an entire reconciliation algorithm to get right (key-based list diffing, in particular, has real edge cases). For a WASM target specifically, though, that memory and implementation cost is comfortably cheaper than the boundary-crossing cost of skipping it, which is the opposite trade-off native JavaScript frameworks sometimes face, since JS already lives on the same side of the boundary as the DOM.
-
-## The generalizable point
-
-"Virtual DOM" is often explained as a general performance optimization, which makes it sound like premature optimization when your app is small. For a WASM-compiled framework specifically, it's not optional in the same way — it's addressing a real, structural cost (the boundary crossing) that doesn't exist at all for JavaScript frameworks running natively alongside the DOM. The lesson generalizes past this one architecture decision: the right amount of caching or intermediate representation depends on exactly where the expensive boundary in your system actually sits, not on a generic best practice copied from a different runtime environment.
+Keeping a second tree made sense for gowasm because it already renders from a tree and the previous render gives it enough information to skip the comparison reads. For a UI that already knows exactly which element changed, going straight to that element can save both the tree and the walk.

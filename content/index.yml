@@ -27,4 +27,4 @@ hero:
       alt: Solid
 about:
   title: About
-  description: I'm Sean, a freelance design engineer based in Santa Cruz, CA. I specialize in custom content management platforms and enterprise migrations from legacy platforms like wordpress to more modern web platforms like Astro, Nuxt, Tanstack Start, and Solid Start. I am also heavily focused on creating ergonomic developer tooling and developer-first, agent driven engineering workflows. My projects range from simple static websites to complex react/preact web applications utilizing progressive enhancement and incremental static regeneration. I also build fault-tolerant distributed systems and native enterprise software in rust and erlang/elixir.
+  description: I’m Sean, a freelance design engineer in Santa Cruz, California. I build custom content platforms, help teams migrate from legacy systems like WordPress, and create developer tools for AI-assisted engineering.
