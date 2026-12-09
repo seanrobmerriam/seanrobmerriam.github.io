@@ -36,6 +36,7 @@ defineOgImage('Portfolio', {
     >
       <LandingAbout :page />
     </UPageSection>
+    <LandingRecentWork />
     <UPageSection
       v-if="recentPosts?.length"
       title="Recent Posts"
