@@ -58,10 +58,10 @@ function goTo(index: number) {
             <img
               :src="project.images[0].src"
               :alt="project.images[0].alt"
-              width="1634"
-              height="2000"
+              width="5000"
+              height="6140"
               decoding="async"
-              class="aspect-[1634/2000] w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+              class="aspect-[5000/6140] w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
             >
             <span class="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-md bg-default/80 px-3 py-2 text-sm font-medium text-highlighted backdrop-blur transition sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100">
               <UIcon
@@ -147,8 +147,8 @@ function goTo(index: number) {
             <img
               :src="item.src"
               :alt="item.alt"
-              width="1634"
-              height="2000"
+              width="5000"
+              height="6140"
               decoding="async"
               class="mx-auto max-h-[65vh] w-auto rounded-md object-contain"
             >
@@ -167,8 +167,8 @@ function goTo(index: number) {
               <img
                 :src="image.src"
                 alt=""
-                width="1634"
-                height="2000"
+                width="5000"
+                height="6140"
                 loading="lazy"
                 class="h-16 w-auto object-cover"
               >
