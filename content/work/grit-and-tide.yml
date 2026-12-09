@@ -6,27 +6,25 @@ tags:
   - Retail
 date: 2026-12-01
 images:
-  - src: /work/grit-and-tide/01.jpg
+  - src: /work/grit-and-tide/01-splash.svg
     alt: Grit & Tide splash screen with the sun-and-waves logo over a dimmed wall of skate decks
-  - src: /work/grit-and-tide/02.jpg
+  - src: /work/grit-and-tide/02-hero.svg
     alt: Hero section reading “Built for the break and the concrete.” over a sunlit wall of skate decks and a clothing rail
-  - src: /work/grit-and-tide/03.jpg
-    alt: “Labels we'd wear ourselves” brand grid listing nine labels
-  - src: /work/grit-and-tide/04.jpg
-    alt: Lookbook section “Coastal, worn hard” opening on a model in a white tee against a weathered wall
-  - src: /work/grit-and-tide/05.jpg
-    alt: Lookbook scrolled sideways to two tees hanging on a sunlit wall
-  - src: /work/grit-and-tide/06.jpg
-    alt: Lookbook showing a washed green cap and sunglasses on a sea wall above a skate bowl
-  - src: /work/grit-and-tide/07.jpg
-    alt: End of the lookbook with a model in a brown chore jacket and a “The rest is on the rails” card
-  - src: /work/grit-and-tide/08.jpg
-    alt: “One long room, full rails” section with photos of the shop interior
-  - src: /work/grit-and-tide/09.jpg
-    alt: Full-bleed quote “Come for the deck. Stay for the swell.” over surfboards leaning on a beach shack
-  - src: /work/grit-and-tide/10.jpg
-    alt: The same quote section as the background shifts to a sea wall at dusk
-  - src: /work/grit-and-tide/11.jpg
-    alt: Visit section “Find us in Port Morrow” with two store locations, opening hours and a shopfront photo
-  - src: /work/grit-and-tide/12.jpg
+  - src: /work/grit-and-tide/03-new-in.svg
     alt: “Unpacked this week” section with five product cards fanned out like a hand of cards
+  - src: /work/grit-and-tide/04-inside.svg
+    alt: “One long room, full rails” section with photos of the shop interior
+  - src: /work/grit-and-tide/05-lookbook.svg
+    alt: Lookbook section “Coastal, worn hard” with a washed green cap on a sea wall and a model in a brown chore jacket
+  - src: /work/grit-and-tide/06-lookbook-rail.svg
+    alt: Lookbook scrolled sideways to two tees hanging on a sunlit wall
+  - src: /work/grit-and-tide/07-lookbook-look-01.svg
+    alt: Lookbook opening on a model in a white tee against a weathered wall, next to a close-up of a canvas strap
+  - src: /work/grit-and-tide/08-lookbook-end.svg
+    alt: End of the lookbook with a model in a brown chore jacket and a “The rest is on the rails” card
+  - src: /work/grit-and-tide/09-board-and-swell.svg
+    alt: Full-bleed quote “Come for the deck. Stay for the swell.” over surfboards leaning on a beach shack
+  - src: /work/grit-and-tide/10-board-and-swell-dusk.svg
+    alt: The same quote section as the background shifts to a sea wall at dusk
+  - src: /work/grit-and-tide/11-visit.svg
+    alt: Visit section “Find us in Port Morrow” with two store locations, opening hours and a shopfront photo
