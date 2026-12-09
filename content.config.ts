@@ -54,6 +54,18 @@ export default defineContentConfig({
         date: z.date()
       })
     }),
+    work: defineCollection({
+      type: 'data',
+      source: 'work/*.yml',
+      schema: z.object({
+        title: z.string().nonempty(),
+        description: z.string().nonempty(),
+        url: z.string().optional(),
+        tags: z.array(z.string()),
+        date: z.date(),
+        images: z.array(createImageSchema()).nonempty()
+      })
+    }),
     blog: defineCollection({
       type: 'page',
       source: 'blog/*.md',
