@@ -68,7 +68,7 @@ const links = [{
       </UHeader>
 
       <UMain class="flex-1 flex items-center min-h-0">
-        <UPage>
+        <UPage class="w-full">
           <slot />
         </UPage>
       </UMain>
