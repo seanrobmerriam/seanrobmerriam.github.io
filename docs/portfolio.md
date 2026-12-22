@@ -11,3 +11,7 @@ Run `pnpm install`, then `pnpm dev`. Verify with `pnpm lint`, `pnpm typecheck`, 
 - Replace the three fictional examples in `app/components/SelectedWork.vue`. Each object supplies the grid, list and project dialog. The illustrations are standalone SVGs in `public/`.
 - Edit profile and contact copy in `app/pages/index.vue` and service details in `app/components/PortfolioServices.vue`.
 - Change paper, ink, accent colors and typography in `app/styles/main.css`. Nuxt UI registers Tailwind automatically.
+
+## Blog
+
+The Blog navigation link uses `portfolio.blog` in `app/app.config.ts`. On page load, `LatestPosts.vue` reads the first three article links and dates from the public Badsyntax blog archive. The static HTML includes a fallback snapshot. Refresh that array occasionally for visitors without JavaScript. If the archive changes its markup or stops allowing cross-origin requests, the snapshot remains visible.

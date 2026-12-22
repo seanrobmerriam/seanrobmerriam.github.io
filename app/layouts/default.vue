@@ -1,5 +1,11 @@
 <script setup lang="ts">
-const links = ['Work', 'About', 'Services']
+const { portfolio } = useAppConfig()
+const links = [
+  { label: 'Work', to: '#work' },
+  { label: 'About', to: '#about' },
+  { label: 'Services', to: '#services' },
+  { label: 'Blog', to: portfolio.blog, external: true }
+]
 const menu = ref(false)
 const title = 'Sean Merriam — Full-stack developer'
 const description = 'Selected web applications, developer tools and AI integrations by Sean Merriam.'
@@ -37,11 +43,15 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
       >
         <ULink
           v-for="link in links"
-          :key="link"
-          :to="'#' + link.toLowerCase()"
+          :key="link.to"
+          :to="link.to"
           class="text-default hover:underline underline-offset-5"
         >
-          {{ link }}
+          {{ link.label }} <UIcon
+            v-if="link.external"
+            name="i-lucide-arrow-up-right"
+            class="inline-block align-middle"
+          />
         </ULink>
       </nav>
       <template #right>
@@ -61,12 +71,16 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
         >
           <ULink
             v-for="link in links"
-            :key="link"
-            :to="'#' + link.toLowerCase()"
+            :key="link.to"
+            :to="link.to"
             class="text-default"
             @click="menu = false"
           >
-            {{ link }}
+            {{ link.label }} <UIcon
+              v-if="link.external"
+              name="i-lucide-arrow-up-right"
+              class="inline-block align-middle"
+            />
           </ULink>
         </nav>
       </template>
