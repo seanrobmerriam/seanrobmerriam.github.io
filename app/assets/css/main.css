@@ -9,6 +9,8 @@
   --font-weight-medium: 825;
   --font-weight-semibold: 900;
   --font-weight-bold: 900;
+
+  --color-cream: #D2C4A1;
 }
 
 @layer base {
@@ -36,7 +38,7 @@
 }
 
 :root, .light {
-  --ui-bg: var(--ui-color-neutral-50);
+  --ui-bg: var(--color-cream);
   --ui-bg-muted: var(--ui-color-neutral-100);
   --ui-text-inverted: var(--ui-color-neutral-50);
   --ui-primary: var(--ui-color-primary-600);
