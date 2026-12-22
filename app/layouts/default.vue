@@ -43,10 +43,7 @@ const links = [{
     <div class="flex flex-col min-h-screen">
       <UHeader :ui="{ root: 'border-transparent' }">
         <template #left>
-          <NuxtLink
-            to="/"
-            class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
-          >
+          <NuxtLink to="/" class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1">
             <AppLogo class="w-auto h-6 shrink-0" />
           </NuxtLink>
 
@@ -54,63 +51,38 @@ const links = [{
         </template>
 
         <template #right>
-          <UButton
-            v-for="link in links"
-            :key="link.label"
-            :to="link.to"
-            :label="link.label"
-            color="neutral"
-            variant="ghost"
-            class="hidden lg:inline-flex font-medium text-muted hover:text-highlighted"
-          />
+          <UButton v-for="link in links" :key="link.label" :to="link.to" :label="link.label" color="neutral"
+            variant="ghost" class="hidden lg:inline-flex font-medium text-muted hover:text-highlighted" />
 
-          <USeparator
-            orientation="vertical"
-            class="hidden lg:block h-5 mx-2"
-          />
+          <USeparator orientation="vertical" class="hidden lg:block h-5 mx-2" />
 
-          <UButton
-            to="https://github.com/nuxt-ui-templates/starter"
-            target="_blank"
-            icon="i-simple-icons-github"
-            aria-label="GitHub"
-            color="neutral"
-            variant="ghost"
-          />
+          <UButton to="https://github.com/nuxt-ui-templates/starter" target="_blank" icon="i-simple-icons-github"
+            aria-label="GitHub" color="neutral" variant="ghost" />
 
           <UColorModeButton />
         </template>
 
         <template #body>
-          <UNavigationMenu
-            :items="links"
-            orientation="vertical"
-            class="-mx-2.5"
-          />
+          <UNavigationMenu :items="links" orientation="vertical" class="-mx-2.5" />
         </template>
       </UHeader>
 
       <UMain class="flex-1 flex items-center min-h-0">
-        <slot />
+        <UPage>
+          <slot />
+        </UPage>
       </UMain>
 
       <UFooter :ui="{ root: 'border-t border-muted', container: 'py-4 lg:py-4' }">
         <template #left>
-          <p class="text-[13px] text-dimmed">
-            Get started by editing
-            <code class="font-mono text-xs text-toned">app/pages/index.vue</code>
-          </p>
+
         </template>
 
         <template #right>
           <p class="hidden lg:block text-[13px] text-dimmed">
-            Built with
-            <NuxtLink
-              to="https://ui.nuxt.com"
-              target="_blank"
-              class="font-medium text-toned"
-            >
-              Nuxt UI
+            Built by
+            <NuxtLink to="https://seanmerriam.com" target="_blank" class="font-medium text-toned">
+              Sean Merriam
             </NuxtLink>
             · © {{ new Date().getFullYear() }}
           </p>
