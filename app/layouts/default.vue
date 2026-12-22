@@ -2,7 +2,7 @@
 const links = ['Work', 'About', 'Services']
 const menu = ref(false)
 const title = 'Sean Merriam — Full-stack developer'
-const description = 'Selected web applications, developer tools and design systems by Sean Merriam.'
+const description = 'Selected web applications, developer tools and AI integrations by Sean Merriam.'
 useHead({ htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/terminal.svg' }] })
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 </script>
@@ -14,27 +14,58 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
       v-model:open="menu"
       title="Sean Merriam"
       class="static border-0 bg-transparent"
-      :ui="{ container: 'h-full', right: 'gap-4' }"
+      :ui="{ container: 'h-full', right: 'gap-1 sm:gap-4' }"
     >
       <template #left>
-        <ULink to="#top" class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-default" @click="menu = false">
-          <img src="/terminal.svg" alt="" width="44" height="38">
+        <ULink
+          to="#top"
+          class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-default"
+          @click="menu = false"
+        >
+          <img
+            src="/terminal.svg"
+            alt=""
+            width="44"
+            height="38"
+          >
           sean.dev
         </ULink>
       </template>
-      <nav aria-label="Main" class="flex gap-10 font-semibold">
-        <ULink v-for="link in links" :key="link" :to="'#' + link.toLowerCase()" class="text-default hover:underline underline-offset-5">
+      <nav
+        aria-label="Main"
+        class="flex gap-10 font-semibold"
+      >
+        <ULink
+          v-for="link in links"
+          :key="link"
+          :to="'#' + link.toLowerCase()"
+          class="text-default hover:underline underline-offset-5"
+        >
           {{ link }}
         </ULink>
       </nav>
       <template #right>
-        <UButton to="#contact" class="press compact" trailing-icon="i-lucide-arrow-up-right" @click="menu = false">
+        <UButton
+          to="#contact"
+          class="press compact"
+          trailing-icon="i-lucide-arrow-up-right"
+          @click="menu = false"
+        >
           Let's talk
         </UButton>
       </template>
       <template #body>
-        <nav aria-label="Mobile" class="grid gap-6 text-3xl font-bold">
-          <ULink v-for="link in links" :key="link" :to="'#' + link.toLowerCase()" class="text-default" @click="menu = false">
+        <nav
+          aria-label="Mobile"
+          class="grid gap-6 text-3xl font-bold"
+        >
+          <ULink
+            v-for="link in links"
+            :key="link"
+            :to="'#' + link.toLowerCase()"
+            class="text-default"
+            @click="menu = false"
+          >
             {{ link }}
           </ULink>
         </nav>
@@ -48,7 +79,12 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
         © {{ new Date().getFullYear() }} Sean Merriam
       </template>
       <template #right>
-        <UButton to="#top" variant="link" color="neutral" trailing-icon="i-lucide-arrow-up">
+        <UButton
+          to="#top"
+          variant="link"
+          color="neutral"
+          trailing-icon="i-lucide-arrow-up"
+        >
           Back to top
         </UButton>
       </template>

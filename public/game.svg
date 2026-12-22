@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 265" stroke="#191914" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+<defs>
+ <pattern id="dots" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="5" cy="5" r="1.1" stroke="none" fill="#191914" opacity=".2"/></pattern>
+ <path id="spark" d="M0-19Q2-2 16 0Q2 2 0 19Q-2 2-16 0Q-2-2 0-19Z" fill="#fffaf0" stroke-width="4"/>
+</defs>
+<path fill="#9edcc3" stroke="none" d="M0 0h400v265H0z"/>
+<ellipse cx="200" cy="139" rx="164" ry="108" fill="url(#dots)" stroke="none"/>
+<use href="#spark" x="61" y="87"/>
+<use href="#spark" x="339" y="186"/>
+<path d="M309 55l10-17m5 25 17-9M82 211l-13 14m6-28-19 5" fill="none" stroke-width="4"/>
+<g transform="rotate(-12 200 130)">
+<rect x="142" y="39" width="134" height="205" rx="19" fill="#191914"/>
+<rect x="132" y="31" width="134" height="205" rx="19" fill="#fff7df"/>
+<rect x="144" y="45" width="110" height="94" rx="10" fill="#43896e"/>
+<rect x="155" y="55" width="88" height="71" rx="4" fill="#191914"/>
+<path d="M172 77h8v-8h13v8h12v-8h13v8h8v15h-7v7h-7v7h-8v7h-10v-7h-8v-7h-7v-7h-7z" fill="#8af4ad" stroke="none"/>
+<path d="M160 156h13v13h13v13h-13v13h-13v-13h-13v-13h13z" fill="#191914" stroke-width="3"/>
+<circle cx="239" cy="166" r="10" fill="#ff6741"/><circle cx="213" cy="181" r="10" fill="#ffcf35"/>
+<path d="M180 214l12-5m7 5 12-5" stroke-width="7"/>
+</g>
+</svg>

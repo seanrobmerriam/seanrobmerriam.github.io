@@ -1,5 +1,6 @@
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
+  devtools: { enabled: false },
   css: ['~/styles/main.css'],
   ui: {
     fonts: false,
