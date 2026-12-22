@@ -12,6 +12,9 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@iconify-json/lucide": "^1.2.168",
     "@iconify-json/simple-icons": "^1.2.107",
     "@nuxt/ui": "^4.13.3",
