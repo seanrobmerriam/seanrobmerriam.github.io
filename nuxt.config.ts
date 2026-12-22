@@ -22,7 +22,11 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { prerender: true }
+    '/': { prerender: true, appLayout: 'default' },
+    '/services/**': { appLayout: 'default' },
+    '/work/**': { appLayout: 'default' },
+    '/about': { appLayout: 'default' },
+    '/contact': { appLayout: 'default' }
   },
 
   compatibilityDate: '2026-06-30',
