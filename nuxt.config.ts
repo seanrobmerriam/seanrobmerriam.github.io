@@ -13,7 +13,13 @@ export default defineNuxtConfig({
       }
     }
   },
-  routeRules: { '/': { prerender: true } },
+  routeRules: {
+    '/': { prerender: true },
+    '/about': { redirect: '/#about', prerender: true },
+    '/work': { redirect: '/#work', prerender: true },
+    '/services': { redirect: '/#services', prerender: true },
+    '/contact': { redirect: '/#contact', prerender: true }
+  },
   compatibilityDate: '2026-06-30',
   eslint: {
     config: {

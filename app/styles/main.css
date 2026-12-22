@@ -97,3 +97,8 @@
   .press.press { @apply px-2; }
   h2 { @apply text-[1.75rem]; }
 }
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+[role="group"] button:focus-visible { outline-offset: -4px; }
