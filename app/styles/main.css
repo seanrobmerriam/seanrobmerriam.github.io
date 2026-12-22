@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-ink: #191914;
+  --color-paper: #fffaf0;
+  --color-sun: #ffcf35;
+}
+:root {
+  --ui-bg: var(--color-paper);
+  --ui-text: var(--color-ink);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-primary: var(--color-sun);
+  --ui-container: 77rem;
+  --ui-header-height: 6.25rem;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  ::selection { @apply bg-sun text-ink; }
+  h2 { @apply font-display text-4xl font-extrabold tracking-[-0.045em] sm:text-5xl; }
+  strong { @apply font-bold; }
+}
+@utility press {
+  && {
+    @apply bg-sun text-ink text-base gap-3 font-bold rounded-xl border-2 border-ink px-5 py-3 transition;
+    box-shadow: 3px 3px var(--color-ink);
+    &:hover { @apply bg-sun -translate-y-0.5; box-shadow: 4px 5px var(--color-ink); }
+    &:active { @apply translate-y-0.5; box-shadow: 1px 1px var(--color-ink); }
+    & [data-slot$="Icon"] { @apply size-5; }
+  }
+}
+@utility compact {
+  &&& {
+    @apply px-4 py-2;
+  }
+}
+@utility plain {
+  &&& {
+    @apply bg-paper hover:bg-paper;
+  }
+}
+@utility status {
+  @apply size-3 rounded-full border-2 border-ink;
+  background: #60cc80;
+}
+@utility intro {
+  && {
+    @apply grid items-center gap-8 py-12 sm:py-16 md:grid-cols-2 lg:pt-12 lg:pb-16;
+  }
+}
+@utility name {
+  && {
+    @apply font-display font-extrabold leading-[.88] tracking-[-.055em];
+    font-size: clamp(4rem, 8.3vw, 6.8rem);
+    margin-left: -.04em;
+  }
+}
+@utility period { @apply text-sun; -webkit-text-stroke: 3px var(--color-ink); }
+@utility swash { @apply absolute w-full left-0 -bottom-[.005em] -z-10 text-sun; }
+@utility summary {
+  && {
+    @apply text-default leading-relaxed text-lg sm:text-xl max-w-[27rem] mt-8;
+  }
+}
+@utility machine {
+  @apply relative mx-auto w-full max-w-[37rem];
+  &::before {
+    content: "";
+    @apply absolute -inset-3 -z-10;
+    background: radial-gradient(#aa997c88 1px, transparent 1.45px) center / 14px 14px;
+    mask-image: radial-gradient(ellipse, black 52%, transparent 74%);
+  }
+}
+@utility block-section {
+  @apply py-10 sm:py-12 border-t-2 border-ink;
+}
+@media (max-width: 767px) {
+  :root { --ui-header-height: 5rem; }
+  .name.name { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+  .intro.intro { @apply pt-8 pb-10; }
+  .machine { max-width: 26rem; }
+  .press.press { @apply px-3 gap-2 text-sm; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media (max-width: 370px) {
+  .compact.compact.compact { @apply px-2 whitespace-nowrap; }
+  .compact [data-slot="trailingIcon"], .plain [data-slot="trailingIcon"] { display: none; }
+  .press.press { @apply px-2; }
+  h2 { @apply text-[1.75rem]; }
+}
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+[role="group"] button:focus-visible { outline-offset: -4px; }

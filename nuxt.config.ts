@@ -1,17 +1,10 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: [
-    '@nuxt/eslint',
-    '@nuxt/ui'
-  ],
-
-  devtools: {
-    enabled: true
-  },
-
-  css: ['~/assets/css/main.css'],
-
+  modules: ['@nuxt/eslint', '@nuxt/ui'],
+  devtools: { enabled: false },
+  css: ['~/styles/main.css'],
   ui: {
+    fonts: false,
+    colorMode: false,
     eslint: {
       rules: {
         'no-unknown-classes': 'error',
@@ -20,23 +13,17 @@ export default defineNuxtConfig({
       }
     }
   },
-
   routeRules: {
-    '/': { prerender: true, appLayout: 'default' },
-    '/services/**': { appLayout: 'default' },
-    '/work/**': { appLayout: 'default' },
-    '/about': { appLayout: 'default' },
-    '/contact': { appLayout: 'default' }
+    '/': { prerender: true },
+    '/about': { redirect: '/#about', prerender: true },
+    '/work': { redirect: '/#work', prerender: true },
+    '/services': { redirect: '/#services', prerender: true },
+    '/contact': { redirect: '/#contact', prerender: true }
   },
-
   compatibilityDate: '2026-06-30',
-
   eslint: {
     config: {
-      stylistic: {
-        commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
+      stylistic: { commaDangle: 'never', braceStyle: '1tbs' }
     }
   }
 })

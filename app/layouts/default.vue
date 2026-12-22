@@ -1,93 +1,93 @@
 <script setup lang="ts">
-useHead({
-  meta: [
-    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
-  ],
-  link: [
-    { rel: 'icon', href: '/favicon.ico' }
-  ],
-  htmlAttrs: {
-    lang: 'en'
-  }
-})
-
-const title = 'Nuxt Starter Template'
-const description = 'A clean slate for your next Nuxt app. Everything you need to start, nothing you\'ll delete. Nuxt UI, Tailwind CSS, TypeScript and ESLint, configured and ready to go.'
-
-useSeoMeta({
-  title,
-  description,
-  ogTitle: title,
-  ogDescription: description,
-  ogImage: 'https://ui.nuxt.com/assets/templates/nuxt/starter-light.png',
-  twitterCard: 'summary_large_image'
-})
-
-const links = [{
-  label: 'About',
-  to: '/about'
-}, {
-  label: 'Work',
-  to: '/work'
-}, {
-  label: 'Services',
-  to: '/services'
-}, {
-  label: 'Contact',
-  to: '/contact'
-}]
+const links = ['Work', 'About', 'Services']
+const menu = ref(false)
+const title = 'Sean Merriam — Full-stack developer'
+const description = 'Selected web applications, developer tools and AI integrations by Sean Merriam.'
+useHead({ htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/terminal.svg' }] })
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 </script>
 
 <template>
   <UApp>
-    <div class="flex flex-col min-h-screen">
-      <UHeader :ui="{ root: 'border-transparent' }">
-        <template #left>
-          <NuxtLink to="/" class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1">
-            <AppLogo class="w-auto h-6 shrink-0" />
-          </NuxtLink>
-
-          <TemplateMenu />
-        </template>
-
-        <template #right>
-          <UButton v-for="link in links" :key="link.label" :to="link.to" :label="link.label" color="neutral"
-            variant="ghost" class="hidden lg:inline-flex font-medium text-muted hover:text-highlighted" />
-
-          <USeparator orientation="vertical" class="hidden lg:block h-5 mx-2" />
-
-          <UButton to="https://github.com/nuxt-ui-templates/starter" target="_blank" icon="i-simple-icons-github"
-            aria-label="GitHub" color="neutral" variant="ghost" />
-
-          <UColorModeButton />
-        </template>
-
-        <template #body>
-          <UNavigationMenu :items="links" orientation="vertical" class="-mx-2.5" />
-        </template>
-      </UHeader>
-
-      <UMain class="flex-1 flex items-center min-h-0">
-        <UPage class="w-full">
-          <slot />
-        </UPage>
-      </UMain>
-
-      <UFooter :ui="{ root: 'border-t border-muted', container: 'py-4 lg:py-4' }">
-        <template #left>
-
-        </template>
-
-        <template #right>
-          <p class="hidden lg:block text-[13px] text-dimmed">
-            Built by
-            <NuxtLink to="https://seanmerriam.com" target="_blank" class="font-medium text-toned">
-              Sean Merriam
-            </NuxtLink>
-            · © {{ new Date().getFullYear() }}
-          </p>
-        </template>
-      </UFooter>
-    </div>
+    <UHeader
+      id="top"
+      v-model:open="menu"
+      title="Sean Merriam"
+      class="static border-0 bg-transparent"
+      :ui="{ container: 'h-full', right: 'gap-1 sm:gap-4' }"
+    >
+      <template #left>
+        <ULink
+          to="#top"
+          class="flex items-center gap-3 text-xl font-extrabold tracking-tight text-default"
+          @click="menu = false"
+        >
+          <img
+            src="/terminal.svg"
+            alt=""
+            width="44"
+            height="38"
+          >
+          sean.dev
+        </ULink>
+      </template>
+      <nav
+        aria-label="Main"
+        class="flex gap-10 font-semibold"
+      >
+        <ULink
+          v-for="link in links"
+          :key="link"
+          :to="'#' + link.toLowerCase()"
+          class="text-default hover:underline underline-offset-5"
+        >
+          {{ link }}
+        </ULink>
+      </nav>
+      <template #right>
+        <UButton
+          to="#contact"
+          class="press compact"
+          trailing-icon="i-lucide-arrow-up-right"
+          @click="menu = false"
+        >
+          Let's talk
+        </UButton>
+      </template>
+      <template #body>
+        <nav
+          aria-label="Mobile"
+          class="grid gap-6 text-3xl font-bold"
+        >
+          <ULink
+            v-for="link in links"
+            :key="link"
+            :to="'#' + link.toLowerCase()"
+            class="text-default"
+            @click="menu = false"
+          >
+            {{ link }}
+          </ULink>
+        </nav>
+      </template>
+    </UHeader>
+    <UMain>
+      <slot />
+    </UMain>
+    <UFooter>
+      <template #left>
+        © {{ new Date().getFullYear() }} Sean Merriam
+      </template>
+      <template #right>
+        <UButton
+          to="#top"
+          variant="link"
+          color="neutral"
+          trailing-icon="i-lucide-arrow-up"
+        >
+          Back to top
+        </UButton>
+      </template>
+    </UFooter>
   </UApp>
 </template>
