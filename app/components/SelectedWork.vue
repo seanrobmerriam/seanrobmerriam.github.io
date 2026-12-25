@@ -1,5 +1,19 @@
 <script setup lang="ts">
 const list = ref(false)
+const gritAndTide = [
+  { src: '/work/grit-and-tide/01-splash.webp', width: 899, height: 1100, alt: 'Grit & Tide splash screen with the wave logo over a dim shop wall of skateboard decks' },
+  { src: '/work/grit-and-tide/02-hero.webp', width: 901, height: 1100, alt: 'Home page hero reading “Built for the break and the concrete.” over a wall of decks and a clothing rail' },
+  { src: '/work/grit-and-tide/03-new-in.webp', width: 896, height: 1100, alt: '“Unpacked this week” section showing new arrivals as a fanned hand of product cards' },
+  { src: '/work/grit-and-tide/04-inside.webp', width: 897, height: 1100, alt: '“One long room, full rails” section with photos of the shop’s shelves, caps and jackets' },
+  { src: '/work/grit-and-tide/05-lookbook.webp', width: 895, height: 1100, alt: 'Lookbook titled “Coastal, worn hard” opening on a model in a white tee and dark trousers' },
+  { src: '/work/grit-and-tide/06-lookbook-rail.webp', width: 894, height: 1100, alt: 'Lookbook scrolled sideways to two tees hanging on a sunlit wall' },
+  { src: '/work/grit-and-tide/07-lookbook-look.webp', width: 895, height: 1100, alt: 'Lookbook further along, with a green cap by the sea and a skater in a brown jacket' },
+  { src: '/work/grit-and-tide/08-board-and-swell.webp', width: 898, height: 1100, alt: 'Board and swell section quoting “Come for the deck. Stay for the swell.” over surfboards at dusk' },
+  { src: '/work/grit-and-tide/09-board-and-swell-to-visit.webp', width: 1648, height: 1100, alt: 'Wide view of the board and swell quote scrolling into the “Find us in Port Morrow” section' },
+  { src: '/work/grit-and-tide/10-visit.webp', width: 1648, height: 1100, alt: 'Visit section listing two shop locations with opening hours and a photo of the storefront' },
+  { src: '/work/grit-and-tide/11-shop.webp', width: 897, height: 1100, alt: 'Shop page titled “Everything on the rails” with brand and category filters above a product grid' },
+  { src: '/work/grit-and-tide/12-shop-grid.webp', width: 892, height: 1100, alt: 'Shop product grid of shoes, tees, hoodies, jackets, a cap and a backpack with prices' }
+]
 const projects = [
   {
     name: 'Side B',
@@ -49,6 +63,31 @@ const projects = [
         />
       </UFieldGroup>
     </header>
+    <figure class="mb-16">
+      <UCarousel
+        v-slot="{ item }"
+        :items="gritAndTide"
+        arrows
+        dots
+        :prev="{ color: 'neutral', variant: 'outline' }"
+        :next="{ color: 'neutral', variant: 'outline' }"
+        :ui="{ item: 'basis-auto' }"
+        aria-label="Grit & Tide screenshots"
+      >
+        <img
+          :src="item.src"
+          :alt="item.alt"
+          :width="item.width"
+          :height="item.height"
+          loading="lazy"
+          decoding="async"
+          class="h-80 sm:h-[28rem] w-auto rounded-xl border-2 border-ink"
+        >
+      </UCarousel>
+      <figcaption class="mt-12 text-lg">
+        <strong>Grit &amp; Tide</strong>, a site for an independent skate and surf shop
+      </figcaption>
+    </figure>
     <ul :class="list ? 'divide-y divide-ink' : 'grid gap-7 md:grid-cols-3'">
       <li
         v-for="project in projects"
