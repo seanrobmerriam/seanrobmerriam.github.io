@@ -4,6 +4,7 @@ export default defineAppConfig({
     button: { slots: { base: 'cursor-pointer' } }
   },
   portfolio: {
+    blog: 'https://badsyntax.dev',
     email: 'seanrobmerriam@gmail.com',
     github: 'https://github.com/seanrobmerriam'
   }
