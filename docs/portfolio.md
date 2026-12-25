@@ -9,5 +9,6 @@ Run `pnpm install`, then `pnpm dev`. Verify with `pnpm lint`, `pnpm typecheck`, 
 - Update GitHub and email in `app/app.config.ts`. The initial address and developer focus come from the public GitHub profile.
 - Confirm availability and edit the introduction in `app/components/PortfolioHero.vue`.
 - Replace the three fictional examples in `app/components/SelectedWork.vue`. Each object supplies the grid, list and project dialog. The illustrations are standalone SVGs in `public/`.
+- The Grit & Tide carousel at the top of Selected work reads the `gritAndTide` list in `app/components/SelectedWork.vue`. Its screenshots are WebP files in `public/work/grit-and-tide/`, 1100 pixels tall. Give each slide alt text and its width and height.
 - Edit profile and contact copy in `app/pages/index.vue` and service details in `app/components/PortfolioServices.vue`.
 - Change paper, ink, accent colors and typography in `app/styles/main.css`. Nuxt UI registers Tailwind automatically.
