@@ -14,6 +14,33 @@ const gritAndTide = [
   { src: '/work/grit-and-tide/11-shop.webp', width: 897, height: 1100, alt: 'Shop page titled “Everything on the rails” with brand and category filters above a product grid' },
   { src: '/work/grit-and-tide/12-shop-grid.webp', width: 892, height: 1100, alt: 'Shop product grid of shoes, tees, hoodies, jackets, a cap and a backpack with prices' }
 ]
+// Each slide also has a sharper "-large" copy that only the lightbox loads.
+const largeSrc = (src: string) => src.replace(/\.webp$/, '-large.webp')
+const lightboxOpen = ref(false)
+const lightboxIndex = ref(0)
+const lightbox = useTemplateRef('lightbox')
+function openLightbox(index: number) {
+  lightboxIndex.value = index
+  lightboxOpen.value = true
+}
+// Arrow keys move between slides wherever focus sits while the lightbox is open.
+// The carousel handles them itself when it has focus, so skip handled keys.
+function onLightboxKeydown(event: KeyboardEvent) {
+  if (event.defaultPrevented) return
+  const api = lightbox.value?.emblaApi
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault()
+    api?.scrollPrev()
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault()
+    api?.scrollNext()
+  }
+}
+watch(lightboxOpen, (open) => {
+  if (open) window.addEventListener('keydown', onLightboxKeydown)
+  else window.removeEventListener('keydown', onLightboxKeydown)
+})
+onBeforeUnmount(() => window.removeEventListener('keydown', onLightboxKeydown))
 const projects = [
   {
     name: 'Side B',
@@ -65,7 +92,7 @@ const projects = [
     </header>
     <figure class="mb-16">
       <UCarousel
-        v-slot="{ item }"
+        v-slot="{ item, index }"
         :items="gritAndTide"
         arrows
         dots
@@ -74,20 +101,66 @@ const projects = [
         :ui="{ item: 'basis-auto' }"
         aria-label="Grit & Tide screenshots"
       >
-        <img
-          :src="item.src"
-          :alt="item.alt"
-          :width="item.width"
-          :height="item.height"
-          loading="lazy"
-          decoding="async"
-          class="h-80 sm:h-[28rem] w-auto rounded-xl border-2 border-ink"
+        <button
+          type="button"
+          class="block rounded-xl cursor-zoom-in outline-primary focus-visible:outline-3 focus-visible:outline-offset-2"
+          :aria-label="'View larger: ' + item.alt"
+          @click="openLightbox(index)"
         >
+          <img
+            :src="item.src"
+            alt=""
+            :width="item.width"
+            :height="item.height"
+            loading="lazy"
+            decoding="async"
+            class="h-80 sm:h-[28rem] w-auto rounded-xl border-2 border-ink"
+          >
+        </button>
       </UCarousel>
       <figcaption class="mt-12 text-lg">
         <strong>Grit &amp; Tide</strong>, a site for an independent skate and surf shop
       </figcaption>
     </figure>
+    <UModal
+      v-model:open="lightboxOpen"
+      fullscreen
+      title="Grit & Tide"
+      :description="`Screenshot ${lightboxIndex + 1} of ${gritAndTide.length}`"
+      :ui="{ body: 'flex flex-col justify-center gap-4 sm:p-6' }"
+    >
+      <template #body>
+        <UCarousel
+          ref="lightbox"
+          v-slot="{ item }"
+          :items="gritAndTide"
+          :start-index="lightboxIndex"
+          arrows
+          :prev="{ color: 'neutral', variant: 'outline' }"
+          :next="{ color: 'neutral', variant: 'outline' }"
+          :ui="{ container: 'items-center', item: 'flex justify-center' }"
+          class="sm:mx-14"
+          aria-label="Grit & Tide screenshots, enlarged"
+          @select="lightboxIndex = $event"
+        >
+          <img
+            :src="largeSrc(item.src)"
+            :alt="item.alt"
+            :width="item.width"
+            :height="item.height"
+            loading="lazy"
+            decoding="async"
+            class="max-h-[calc(100dvh-12rem)] w-auto max-w-full object-contain rounded-xl border-2 border-ink"
+          >
+        </UCarousel>
+        <p
+          class="text-center text-muted"
+          aria-live="polite"
+        >
+          {{ gritAndTide[lightboxIndex]?.alt }}
+        </p>
+      </template>
+    </UModal>
     <ul :class="list ? 'divide-y divide-ink' : 'grid gap-7 md:grid-cols-3'">
       <li
         v-for="project in projects"
