@@ -28,7 +28,7 @@ const { portfolio } = useAppConfig()
       /></svg></span><span class="period">.</span>
     </template>
     <template #description>
-      I’m a <strong>full-stack developer</strong> building web apps, AI integrations and tools for developers.
+      I’m a <strong>systems engineer</strong> and test-driven development consultant. I build backends in Go, Erlang/OTP and Rust, and I help teams write the tests that make changing code safe.
     </template>
     <template #links>
       <UButton

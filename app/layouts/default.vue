@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const links = ['Work', 'About', 'Services']
 const menu = ref(false)
-const title = 'Sean Merriam — Full-stack developer'
-const description = 'Selected web applications, developer tools and AI integrations by Sean Merriam.'
+const title = 'Sean Merriam — Systems engineer and TDD consultant'
+const description = 'Sean Merriam builds backend systems in Go, Erlang/OTP and Rust and helps teams adopt test-driven development.'
 useHead({ htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/terminal.svg' }] })
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description })
 </script>

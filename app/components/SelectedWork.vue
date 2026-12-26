@@ -43,25 +43,20 @@ watch(lightboxOpen, (open) => {
 onBeforeUnmount(() => window.removeEventListener('keydown', onLightboxKeydown))
 const projects = [
   {
-    name: 'Side B',
-    art: '/tape.svg',
-    type: 'Music discovery',
-    stack: ['Nuxt', 'TypeScript', 'SQLite'],
-    description: 'A mixtape builder for trading music with friends. Drag tracks into two timed sides, design the cover and share a listening link.'
+    name: 'Production Ready Go',
+    art: '/book.svg',
+    type: 'Book',
+    stack: ['Go', 'Testing'],
+    description: 'My book on writing Go that holds up once it ships. The full text is on GitHub.',
+    link: 'https://github.com/seanrobmerriam/Production-Ready-Go'
   },
   {
-    name: 'Lightbox',
-    art: '/camera.svg',
-    type: 'Photography portfolio',
-    stack: ['Vue', 'Nuxt Image', 'Tailwind CSS'],
-    description: 'A proofing gallery for independent photographers. Clients can compare shots at full size and send a shortlist without creating an account.'
-  },
-  {
-    name: 'Pocket Arcade',
-    art: '/game.svg',
-    type: 'Browser games',
-    stack: ['TypeScript', 'Canvas', 'Web Audio'],
-    description: 'A collection of tiny browser games for short breaks. Switch between touch and keyboard controls and save high scores locally for offline play.'
+    name: 'gowasm',
+    art: '/wasm.svg',
+    type: 'Open source framework',
+    stack: ['Go', 'WebAssembly'],
+    description: 'A frontend framework for writing browser apps in Go and compiling them to WebAssembly. It has reactive state, component reconciliation, routing, server-side rendering and a command-line toolchain.',
+    link: 'https://github.com/seanrobmerriam/gowasm'
   }
 ]
 </script>
@@ -161,7 +156,7 @@ const projects = [
         </p>
       </template>
     </UModal>
-    <ul :class="list ? 'divide-y divide-ink' : 'grid gap-7 md:grid-cols-3'">
+    <ul :class="list ? 'divide-y divide-ink' : 'grid gap-7 md:grid-cols-2'">
       <li
         v-for="project in projects"
         :key="project.name"
@@ -210,6 +205,15 @@ const projects = [
             >
               {{ tool }}
             </UBadge>
+            <UButton
+              :to="project.link"
+              target="_blank"
+              class="press mt-6 w-fit"
+              icon="i-simple-icons-github"
+              trailing-icon="i-lucide-arrow-up-right"
+            >
+              View on GitHub
+            </UButton>
           </template>
         </UModal>
       </li>
