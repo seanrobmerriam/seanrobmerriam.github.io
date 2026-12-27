@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const services = [
-  { label: 'Websites', content: 'I build fast marketing sites and portfolios with a content editor so your team can publish without touching code.' },
-  { label: 'Web applications', content: 'I turn product sketches into working applications, from the first interactive prototype to the API and database behind it.' },
-  { label: 'AI integration', content: 'I connect language models to existing software and build tests around the tasks your team needs them to handle.' }
+  { label: 'Test-driven development', content: 'I help teams make writing the test first a habit. We start from the code you already have, untested corners included, and work toward a suite that runs fast and that people trust.' },
+  { label: 'Backend systems', content: 'I design and build services in Go, Erlang/OTP and Rust for work where correctness matters, and every piece comes with the tests that show it works.' },
+  { label: 'Property-based testing', content: 'I add properties and generators to your test suite, with PropEr for Erlang or rapid for Go, so the tests find the edge cases nobody thought to write down.' }
 ]
 </script>
 
