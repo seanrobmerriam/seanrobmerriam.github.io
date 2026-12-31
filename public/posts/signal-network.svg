@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#191916" opacity=".14"/>
+    </pattern>
+    <path id="star" d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15Z"/>
+    <g id="icon" stroke="#191916" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M-44-40L0 1 56-30M0 1L-60 32M0 1L46 49" fill="none"/>
+      <rect x="-67" y="-61" width="42" height="42" fill="#83bcff" rx="7"/>
+      <circle cx="59" cy="-30" r="22" fill="#67dec2"/>
+      <path d="M-61 10L-33 53H-88Z" fill="#ff815e"/>
+      <rect x="27" y="29" width="40" height="40" fill="#bca1ff" rx="7"/>
+      <circle cx="0" cy="1" r="34" fill="#fffdf6"/>
+      <path d="M4-22L-15 3H-2L-7 22 16-5H4Z" fill="#ffdc52"/>
+    </g>
+  </defs>
+  <rect width="400" height="200" fill="#ffdb99"/>
+  <rect width="400" height="200" fill="url(#grid)"/>
+  <g fill="#fffdf6" stroke="#191916" stroke-width="3" stroke-linecap="round">
+    <use href="#star" x="78" y="68"/>
+    <use href="#star" x="320" y="127"/>
+    <use href="#star" transform="translate(341 104) scale(.6)"/>
+    <path d="M85 139l-17 6m23 4-8 11M304 52l11-15m-3 25 18-6"/>
+  </g>
+  <g transform="translate(197 97) rotate(-7)">
+    <use href="#icon" transform="translate(5 6)" style="filter:brightness(0.1)"/>
+    <use href="#icon"/>
+  </g>
+</svg>
