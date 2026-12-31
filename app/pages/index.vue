@@ -20,7 +20,8 @@ async function copyEmail() {
   <article>
     <PortfolioHero />
     <UContainer>
-      <SelectedWork />
+      <CurrentProjects />
+      <RecentWork />
       <section
         id="about"
         class="block-section grid gap-6 md:grid-cols-2"
