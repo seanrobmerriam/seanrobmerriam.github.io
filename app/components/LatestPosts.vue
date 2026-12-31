@@ -7,23 +7,42 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
 })
 
 // Keep the static page useful offline and when the archive markup changes.
-const posts = ref([
+const snapshot = [
   {
-    title: 'Add live queries and optimistic updates to a TanStack Query app',
-    path: '/blog/add-live-queries-to-a-tanstack-query-app',
-    date: '2026-12-22'
+    title: 'A fast TypeScript comes with a new plugin trust model',
+    path: '/blog/a-fast-typescript-comes-with-a-new-plugin-trust-model',
+    date: '2026-12-25',
+    cover: '/posts/plugin-trust.svg'
   },
   {
-    title: 'Move a standalone Astro server into Docker',
-    path: '/blog/build-an-astro-server-once-and-run-it-anywhere',
-    date: '2026-12-22'
+    title: 'Cloudflare now pays for the tools you build with',
+    path: '/blog/cloudflare-now-pays-for-the-tools-you-build-with',
+    date: '2026-12-25',
+    cover: '/posts/cloud-funding.svg'
   },
   {
-    title: 'Cache Astro blog pages and refresh one post by tag',
-    path: '/blog/cache-server-rendered-astro-pages-and-clear-them-when-a-post-changes',
-    date: '2026-12-22'
+    title: 'Every framework is turning into Solid',
+    path: '/blog/every-framework-is-turning-into-solid',
+    date: '2026-12-25',
+    cover: '/posts/signal-network.svg'
   }
-])
+]
+const posts = ref(snapshot)
+
+function postCover(path: string, article: Element) {
+  const local = snapshot.find(post => post.path === path)?.cover
+  if (local) return local
+
+  const src = article.querySelector('img')?.getAttribute('src')
+  return src && /^\/art\/[\w-]+\.(svg|webp|png|jpe?g)$/.test(src)
+    ? portfolio.blog + src
+    : '/computer.svg'
+}
+
+function fallbackCover(event: Event) {
+  const image = event.currentTarget as HTMLImageElement
+  if (image.getAttribute('src') !== '/computer.svg') image.src = '/computer.svg'
+}
 
 onMounted(async () => {
   try {
@@ -37,7 +56,7 @@ onMounted(async () => {
       if (!path || !/^\/blog\/[\w-]+\/?$/.test(path) || !title || !date || Number.isNaN(Date.parse(date))) {
         return []
       }
-      return [{ path, title, date }]
+      return [{ path, title, date, cover: postCover(path, article) }]
     })
     if (latest.length) posts.value = latest.slice(0, 3)
   } catch {
@@ -68,20 +87,29 @@ onMounted(async () => {
       >
         <ULink
           :to="portfolio.blog + post.path"
-          class="group grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1 py-5 text-default sm:grid-cols-[9rem_1fr_auto]"
+          class="group grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 py-6 text-default sm:grid-cols-[12rem_1fr_auto] sm:gap-x-7"
         >
+          <img
+            :src="post.cover"
+            alt=""
+            loading="lazy"
+            width="400"
+            height="200"
+            class="col-span-2 mb-2 aspect-2/1 w-full rounded-xl border-2 border-ink object-contain transition-transform group-hover:-translate-y-1 sm:col-span-1 sm:row-span-2 sm:mb-0"
+            @error="fallbackCover"
+          >
           <time
             :datetime="post.date"
-            class="font-mono text-sm text-toned"
+            class="font-mono text-sm text-toned sm:self-end"
           >
             {{ dateFormat.format(new Date(post.date)) }}
           </time>
-          <span class="col-start-1 text-xl font-bold tracking-tight group-hover:underline decoration-sun decoration-4 underline-offset-4 sm:col-start-auto sm:text-2xl">
+          <span class="col-start-1 text-xl font-bold tracking-tight group-hover:underline decoration-sun decoration-4 underline-offset-4 sm:col-start-2 sm:self-start sm:text-2xl">
             {{ post.title }}
           </span>
           <UIcon
             name="i-lucide-arrow-up-right"
-            class="col-start-2 row-start-1 row-span-2 size-6 sm:col-start-3 sm:row-span-1"
+            class="col-start-2 row-start-2 row-span-2 size-6 sm:col-start-3 sm:row-start-1"
           />
         </ULink>
       </li>

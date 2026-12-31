@@ -15,3 +15,5 @@ Run `pnpm install`, then `pnpm dev`. Verify with `pnpm lint`, `pnpm typecheck`, 
 ## Blog
 
 The Blog navigation link uses `portfolio.blog` in `app/app.config.ts`. On page load, `LatestPosts.vue` reads the first three article links and dates from the public Badsyntax blog archive. The static HTML includes a fallback snapshot. Refresh that array occasionally for visitors without JavaScript. If the archive changes its markup or stops allowing cross-origin requests, the snapshot remains visible.
+
+Keep the three snapshot covers in `public/posts/` alongside their matching entries in `LatestPosts.vue`. These local files also work before a blog deployment. Other posts use the archive’s `/art/` images with the portfolio computer illustration as a fallback.
